@@ -29,12 +29,23 @@ El proyecto está dividido en tres repositorios de la organización `Hackaton-Cu
 | `Backend/` | `RosasEternasBackend` | Privado | API Flask |
 | `Frontend/` | `RosasEternasVistas` | **Público** | App React |
 
+> **El código vigente de `Backend/` y `Frontend/` está en la rama `Dev-Jose`.** Al 30 de noviembre, `main` de esos dos repositorios todavía no tiene estos cambios.
+
 ```bash
 git clone git@github.com:Hackaton-Cursor-Utopia/RosasEternas.git
 cd RosasEternas
-git clone git@github.com:Hackaton-Cursor-Utopia/RosasEternasBackend.git Backend
-git clone git@github.com:Hackaton-Cursor-Utopia/RosasEternasVistas.git Frontend
+git clone -b Dev-Jose git@github.com:Hackaton-Cursor-Utopia/RosasEternasBackend.git Backend
+git clone -b Dev-Jose git@github.com:Hackaton-Cursor-Utopia/RosasEternasVistas.git Frontend
 ```
+
+Si ya los tenías clonados, cambia de rama en cada uno:
+
+```bash
+git -C Backend fetch origin && git -C Backend switch Dev-Jose
+git -C Frontend fetch origin && git -C Frontend switch Dev-Jose
+```
+
+En `Backend`, los archivos pasaron de `backend/` a la raíz del repositorio; al juntar ramas anteriores puede haber conflictos.
 
 ### Contenido de este repositorio
 
