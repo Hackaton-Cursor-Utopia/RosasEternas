@@ -1,0 +1,50 @@
+# Postgres 16 local con el esquema y los datos de ejemplo.
+#   docker compose up -d                      (desde la carpeta DataBase/)
+#   docker compose --profile herramientas up -d   (agrega pgAdmin en :5050)
+#
+# Contraseñas SOLO para desarrollo local; los puertos no salen de esta máquina.
+# Usa el mismo puerto (5433) que Backend/docker-compose.yml: levantar solo uno,
+# o cambiar el puerto con ROSAS_DB_PORT.
+#
+# Los .sql se ejecutan una sola vez, cuando el volumen está vacío. Para empezar
+# de cero:  docker compose down -v   (borra los datos locales).
+# Si después se usa Alembic sobre rosas_eternas: flask db stamp head (ver DEPLOY.md).
+services:
+  db:
+    image: postgres:16
+    container_name: rosas-eternas-bd
+    environment:
+      POSTGRES_DB: rosas_eternas
+      POSTGRES_USER: rosas
+      POSTGRES_PASSWORD: rosas
+    ports:
+      - "127.0.0.1:${ROSAS_DB_PORT:-5433}:5432"
+    volumes:
+      - rosas_bd_datos:/var/lib/postgresql/data
+      - ./initdb/00-base-de-pruebas.sql:/docker-entrypoint-initdb.d/00-base-de-pruebas.sql:ro
+      - ./schema_v2.2.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+      - ./seed_data.sql:/docker-entrypoint-initdb.d/03-seed-data.sql:ro
+      - ./seed_ventas_ejemplo.sql:/docker-entrypoint-initdb.d/04-ventas-ejemplo.sql:ro
+    healthcheck:
+      # -h 127.0.0.1: no responde "listo" mientras todavía se cargan los .sql
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U rosas -d rosas_eternas"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: rosas-eternas-pgadmin
+    profiles: ["herramientas"]
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+    ports:
+      - "127.0.0.1:5050:80"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  rosas_bd_datos:

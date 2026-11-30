@@ -1,0 +1,3 @@
+# Utilidades de DataBase/ (usuario inicial). Las migraciones viven en Backend/.
+psycopg[binary]>=3.2,<4
+Werkzeug>=3.0,<4

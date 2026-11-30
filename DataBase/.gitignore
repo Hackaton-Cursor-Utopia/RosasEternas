@@ -1,0 +1,4 @@
+# Respaldos y exportaciones: tienen datos de clientes. No subir a git.
+respaldos/
+*.sql.parcial
+contabilidad*.csv

@@ -1,0 +1,84 @@
+# =========================================================
+# Rosas Eternas - repositorio raíz
+# Cubre: CloudFlareR2/, DataBase/, Notion/ y archivos sueltos
+# =========================================================
+
+# --- Subrepositorios ---
+# Tienen su propio git y su propio .gitignore.
+# Si alguna otra carpeta se convierte en subrepositorio, agrégala aquí.
+/Backend/
+/Frontend/
+
+# --- Secretos y credenciales ---
+.env
+.env.*
+!.env.example
+!.env.*.example
+.dev.vars
+.dev.vars.*
+credentials/
+credentials.txt
+credentials.json
+credentials.csv
+*.pem
+*.key
+# Claves que se reciban del equipo: van solo en Backend/.env o en un gestor
+# de contraseñas, pero por si alguien las guarda en un archivo aquí.
+*.env
+[Cc]laves*
+[Ll]laves*
+[Ss]ecretos*
+*.kdbx
+*.p12
+*.pfx
+
+# --- Sistema operativo ---
+.DS_Store
+._*
+Thumbs.db
+desktop.ini
+
+# --- Editores y archivos temporales de Office ---
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.sw?
+~$*
+
+# --- Claude Code (solo configuración personal) ---
+.claude/settings.local.json
+CLAUDE.local.md
+
+# --- Logs y temporales ---
+logs/
+*.log
+tmp/
+*.tmp
+
+# --- Python (scripts de CloudFlareR2 y DataBase) ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# --- Node / Cloudflare ---
+node_modules/
+.wrangler/
+
+# --- Base de datos: respaldos y datos locales ---
+# schema*.sql, seed*.sql y reports.sql SÍ se versionan.
+backup_*.sql
+*.dump
+*.sql.gz
+*.sqlite
+*.sqlite3
+*.db
+pgdata/
+
+# --- Archivos comprimidos ---
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
