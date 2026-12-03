@@ -21,28 +21,38 @@ Sistema de ventas y cobro con **CoDi** (API de pey) para Rosas Eternas, el negoc
 
 ## Repositorios
 
-El proyecto está dividido en tres repositorios de la organización `Hackaton-Cursor-Utopia`. `Backend/` y `Frontend/` se clonan **dentro** de este y aquí están ignorados.
+El proyecto está dividido en tres repositorios de la organización `Hackaton-Cursor-Utopia`. `Backend/` y `Frontend/` son **submódulos** de este: aquí solo se guarda a qué commit apunta cada uno, y su código vive en su propio repositorio.
 
-| Carpeta | Repositorio | Visibilidad al 30-nov | Contenido |
+| Carpeta | Repositorio | Visibilidad al 3-dic | Contenido |
 |---|---|---|---|
 | `.` | `RosasEternas` | Privado | Base de datos, scripts de R2 y documentos |
 | `Backend/` | `RosasEternasBackend` | Privado | API Flask |
 | `Frontend/` | `RosasEternasVistas` | **Público** | App React |
 
-> **El código vigente de `Backend/` y `Frontend/` está en la rama `Dev-Jose`.** Al 30 de noviembre, `main` de esos dos repositorios todavía no tiene estos cambios.
+> **El código vigente está en la rama `Dev-Jose`** de los tres repositorios. Los submódulos siguen esa rama; `main` de Backend y Frontend todavía no tiene estos cambios.
 
 ```bash
-git clone git@github.com:Hackaton-Cursor-Utopia/RosasEternas.git
+git clone --recurse-submodules -b Dev-Jose git@github.com:Hackaton-Cursor-Utopia/RosasEternas.git
 cd RosasEternas
-git clone -b Dev-Jose git@github.com:Hackaton-Cursor-Utopia/RosasEternasBackend.git Backend
-git clone -b Dev-Jose git@github.com:Hackaton-Cursor-Utopia/RosasEternasVistas.git Frontend
+git -C Backend switch Dev-Jose
+git -C Frontend switch Dev-Jose
 ```
 
-Si ya los tenías clonados, cambia de rama en cada uno:
+Si ya tenías el repositorio raíz clonado:
 
 ```bash
-git -C Backend fetch origin && git -C Backend switch Dev-Jose
-git -C Frontend fetch origin && git -C Frontend switch Dev-Jose
+git switch Dev-Jose && git pull
+git submodule update --init
+```
+
+`--recurse-submodules` y `submodule update` dejan cada submódulo en el commit guardado aquí, sin rama activa; el `switch` de arriba lo pone en `Dev-Jose` para trabajar.
+
+**Cómo se actualizan:** cada cambio se hace, se confirma y se sube dentro de `Backend/` o `Frontend/` (en su repositorio). Después, desde la raíz, se registra el nuevo commit del submódulo:
+
+```bash
+git add Backend Frontend
+git commit -m "chore: actualiza submódulos"
+git push
 ```
 
 En `Backend`, los archivos pasaron de `backend/` a la raíz del repositorio; al juntar ramas anteriores puede haber conflictos.
@@ -123,23 +133,25 @@ cd Backend && flask pey-check
 2. No fuerces archivos ignorados con `git add -f`.
 3. Si una clave llega a subirse, **revócala y genera otra**; borrarla en un commit posterior no basta.
 
-## Estado al 30 de noviembre de 2026
+## Estado al 3 de diciembre de 2026
 
 | Área | Estado |
 |---|---|
 | Backend | 432 pruebas pasan en local |
-| Frontend | Compila y está conectado al backend |
-| Cobro CoDi | Probado solo contra un pey simulado |
-| Sin probar | pey real, pago desde app bancaria, subida real a R2, Docker, teléfonos físicos y Safari |
+| Frontend | Compila, conectado al backend; aplica Modern Web Guidance y usa solo pnpm |
+| API key de pey | Real, ligada a la cuenta de Miguel; `flask pey-check` responde 200 |
+| Cobro CoDi | Probado solo contra un pey simulado; falta un cobro real de $0.01 |
+| Sin probar | pago desde app bancaria, webhook real, subida real a R2, Docker, teléfonos físicos y Safari |
 | Despliegue | Pendiente (Render y Neon) |
-| Tareas en Notion | David 23/32, Ernesto 12/20, Leonardo 8/23 |
+| Tareas en Notion | David 23/32, Ernesto 12/20, Leonardo 8/23 (al 30 de noviembre) |
 
 ## Pendientes
 
 ### Siguiente paso
 
-- [ ] Recibir de Miguel las claves por un medio seguro.
-- [ ] Llenar `Backend/.env` y correr `flask pey-check`.
+- [x] Recibir de Miguel las claves y comprobar la de pey con `flask pey-check`.
+- [ ] Publicar el backend en una URL pública, crear el webhook en el portal de pey y guardar `PEY_WEBHOOK_SECRET`.
+- [ ] Comprobar la subida de una foto a R2 desde el panel.
 
 ### Decisiones pendientes
 

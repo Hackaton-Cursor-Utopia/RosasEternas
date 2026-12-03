@@ -1,0 +1,8 @@
+[submodule "Backend"]
+	path = Backend
+	url = ../RosasEternasBackend.git
+	branch = Dev-Jose
+[submodule "Frontend"]
+	path = Frontend
+	url = ../RosasEternasVistas.git
+	branch = Dev-Jose

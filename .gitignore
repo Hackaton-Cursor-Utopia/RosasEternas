@@ -3,11 +3,10 @@
 # Cubre: CloudFlareR2/, DataBase/, Notion/ y archivos sueltos
 # =========================================================
 
-# --- Subrepositorios ---
-# Tienen su propio git y su propio .gitignore.
-# Si alguna otra carpeta se convierte en subrepositorio, agrégala aquí.
-/Backend/
-/Frontend/
+# --- Submódulos ---
+# Backend/ y Frontend/ son submódulos (ver .gitmodules): este repositorio solo
+# guarda a qué commit apunta cada uno. Sus secretos los cubre el .gitignore
+# de cada repositorio.
 
 # --- Secretos y credenciales ---
 .env
