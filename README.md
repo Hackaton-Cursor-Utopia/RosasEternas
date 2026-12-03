@@ -61,7 +61,9 @@ En `Backend`, los archivos pasaron de `backend/` a la raíz del repositorio; al 
 
 | Ruta | Qué hay |
 |---|---|
-| [`DataBase/`](DataBase/) | Esquema, datos de arranque, migraciones, reportes y respaldo. Guía en [DEPLOY.md](DataBase/DEPLOY.md) y cambios en [CAMBIOS.md](DataBase/CAMBIOS.md) |
+| [`DataBase/`](DataBase/) | Esquema, datos de arranque, migraciones, reportes y respaldo. Guía en [DEPLOY.md](DataBase/DEPLOY.md) y cambios en [CAMBIOS.md](DataBase/CAMBIOS.md). Diccionario de datos vigente: `Diccionario_de_Datos_Dulce_Eternidad_v2.3.docx` (la v2.2 se conserva; el diagrama `.png` sigue en v2.2) |
+| [`docs/`](docs/) | [DESPLIEGUE.md](docs/DESPLIEGUE.md) (Render, submódulos, variables, carga del seed) y [PRUEBA_REAL.md](docs/PRUEBA_REAL.md) (guía de la prueba de $0.01) |
+| `Dockerfile`, `.dockerignore`, `render.yaml` | Imagen única (front con pnpm + Flask) y Blueprint de Render con staging y producción. **Sin probar:** no se ha construido ni desplegado |
 | [`CloudFlareR2/`](CloudFlareR2/) | Scripts de subida de imágenes, fotos y CSV con las URLs públicas |
 | [`Notion/`](Notion/) | Exportación de la página del proyecto (foto fija; lo vigente está en Notion) |
 
@@ -102,7 +104,7 @@ pnpm dev
 - Pruebas: `python -m pytest` en `Backend/` (borra la base de pruebas en cada corrida); `pnpm build` y `pnpm lint` en `Frontend/`.
 - Detalle de la API: `Backend/docs/API.md`.
 
-También hay un `docker-compose.yml` en `DataBase/`, **aún sin probar**. Si se usa, corre `flask db stamp head` en lugar de `flask db upgrade`.
+También hay un `docker-compose.yml` en `DataBase/`, **aún sin probar**. La imagen de despliegue (`Dockerfile` en la raíz) se construye con `docker build -t rosas-eternas .` desde la raíz con los submódulos clonados; tampoco se ha probado. Si se usa, corre `flask db stamp head` en lugar de `flask db upgrade`.
 
 ## Claves y secretos
 
@@ -137,12 +139,12 @@ cd Backend && flask pey-check
 
 | Área | Estado |
 |---|---|
-| Backend | 432 pruebas pasan en local |
-| Frontend | Compila, conectado al backend; aplica Modern Web Guidance y usa solo pnpm |
+| Backend | 473 pruebas pasan en local |
+| Frontend | Compila, conectado al backend; aplica Modern Web Guidance y usa solo pnpm. Ya tiene punto de venta con carrito, venta express, clientes y saldos, historial con CSV e impresión de QR |
 | API key de pey | Real, ligada a la cuenta de Miguel; `flask pey-check` responde 200 |
 | Cobro CoDi | Probado solo contra un pey simulado; falta un cobro real de $0.01 |
 | Sin probar | pago desde app bancaria, webhook real, subida real a R2, Docker, teléfonos físicos y Safari |
-| Despliegue | Pendiente (Render y Neon) |
+| Despliegue | Pendiente (Render y Neon). `Dockerfile`, `.dockerignore` y `render.yaml` escritos y revisados en estático; no se ha construido la imagen |
 | Tareas en Notion | David 23/32, Ernesto 12/20, Leonardo 8/23 (al 30 de noviembre) |
 
 ## Pendientes
@@ -155,27 +157,31 @@ cd Backend && flask pey-check
 
 ### Decisiones pendientes
 
-- [ ] **José:** redondeo e IVA (incluidos anticipos, envío y pagos en revisión) y columnas del CSV.
+- [x] **José (3 dic):** los precios del Excel incluyen IVA y el IVA se redondea por renglón.
+- [ ] **José:** IVA de anticipos, envío y pagos en revisión, y columnas del CSV.
 - [ ] **José:** revisar los bounties (fecha en Notion: 30 de noviembre).
-- [ ] **Miguel:** precios (12 rosas se cobran a $348 y la pantalla anterior decía $850), stock real, precio del pliego combinado (quedó desactivado), foto de Amatista y Carbón, stock al cancelar y pago manual.
-- [ ] **Despliegue:** definir cómo entra el repositorio del frontend en el `Dockerfile`. El webhook necesita una URL pública.
+- [x] **Confirmado (3 dic):** 12 rosas a $348, regresar stock al cancelar y permitir pago manual.
+- [ ] **Miguel:** stock real, precio del pliego combinado (quedó desactivado) y foto de Amatista y Carbón.
+- [x] **Despliegue:** el `Dockerfile` de la raíz compila `Frontend/` (submódulo) con pnpm y arma Flask; Render clona los submódulos. Falta crear las cuentas y comprobar la construcción real (ver [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md)). El webhook necesita una URL pública.
 
 ### Riesgos que quedan
 
-- [ ] Un doble envío con QR o pago manual puede crear dos registros si no lo frena el botón de la pantalla.
-- [ ] Cualquiera puede mandar desde la tienda hasta 3 notificaciones cada 10 minutos a un número ajeno.
+- [x] Doble envío: los POST que crean ventas o cobros aceptan `Idempotency-Key` y el frontend la envía.
+- [x] Push desde la tienda pública: 1 por teléfono cada 30 minutos, topes diarios por teléfono y por IP, y se puede apagar con `SHOP_ALLOW_PUSH=0`.
 - [ ] Un pedido anónimo queda ligado al cliente que ya tenga ese teléfono.
 - [ ] Si llega tarde un anticipo viejo, el pago posterior del saldo puede quedar en revisión.
-- [ ] Una venta de mostrador no pasa a "Listo" si se cierra la pantalla antes del pago.
-- [ ] El ticket aún dice "S.A.S." aunque Miguel es persona física.
+- [x] La venta de mostrador pasa a "Listo" en el servidor al liquidarse.
+- [x] El ticket ya no dice "S.A.S."; muestra solo el nombre comercial.
 
 ### Otros pendientes
 
-- [ ] Prueba real de $0.01 de punta a punta, incluido el webhook y el QR imprimible.
-- [ ] Avisar en Notion los cambios de base de datos (v2.3) y de endpoints, con visto bueno de Ernesto, David y Leonardo.
+- [ ] Prueba real de $0.01 de punta a punta, incluido el webhook y el QR imprimible: guía en [docs/PRUEBA_REAL.md](docs/PRUEBA_REAL.md).
+- [x] Aviso publicado en Notion (3 dic) con los cambios de base de datos v2.3 y v2.4, endpoints y variables.
+- [ ] Visto bueno de Ernesto, David y Leonardo a ese aviso.
 - [ ] David: aceptar que los cobros no se reintenten ante un error 503, para no duplicarlos.
-- [ ] Frontend: clientes y saldos, historial con CSV, impresión del QR, carrito del punto de venta, venta express y PWA, entre otras.
-- [ ] Actualizar el diccionario de datos y el diagrama a la v2.3.
+- [x] Frontend: clientes y saldos, historial con CSV, impresión del QR, carrito del punto de venta y venta express.
+- [ ] Frontend: PWA y tienda pública `/tienda` con carrito.
+- [x] Diccionario de datos actualizado a la v2.3 (`DataBase/Diccionario_de_Datos_Dulce_Eternidad_v2.3.docx`; incluye la tabla `idempotenciaclaves` y la columna `pedidos.entregainmediata` de la v2.4 en curso). **Falta el diagrama `.png`** y el visto bueno de Ernesto, David y Leonardo.
 
 ## Reglas del equipo
 

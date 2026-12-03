@@ -1,0 +1,78 @@
+# Contexto de build de la imagen única (raíz del repositorio). Solo este archivo
+# cuenta: los .dockerignore de Backend/ y Frontend/ no se leen desde aquí.
+
+# --- Git y submódulos ---
+.git
+**/.git
+.gitmodules
+.gitignore
+**/.gitignore
+
+# --- Secretos y credenciales (nunca entran a la imagen) ---
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.*.example
+**/credentials/
+**/credentials.*
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/*.kdbx
+**/[Cc]laves*
+**/[Ll]laves*
+**/[Ss]ecretos*
+
+# --- Carpetas que la app no usa ---
+CloudFlareR2/
+Notion/
+DataBase/
+.claude/
+**/.claude/
+
+# --- Dependencias y salidas locales ---
+**/node_modules
+**/dist
+**/.pnpm-store
+**/.vite
+**/*.tsbuildinfo
+**/__pycache__
+**/*.py[cod]
+**/.venv
+**/venv
+**/.pytest_cache
+**/.DS_Store
+
+# --- Respaldos y datos locales ---
+**/respaldos/
+**/backup_*.sql
+**/*.dump
+**/*.sql.gz
+**/*.sql.parcial
+**/*.sqlite
+**/*.sqlite3
+**/*.db
+**/pgdata
+**/*.zip
+**/*.tar
+**/*.tar.gz
+**/*.7z
+**/*.log
+
+# --- Pruebas, documentos e imágenes que no hacen falta en producción ---
+Backend/tests
+Backend/docs
+Backend/requirements-dev.txt
+Backend/pytest.ini
+Backend/docker-compose.yml
+Backend/Dockerfile
+Backend/.dockerignore
+Backend/codi-pey-api.md
+**/*.md
+**/*.pdf
+/*.png
+/*.jpg
+Frontend/src/**/*.test.*
+render.yaml
+docs/

@@ -1,12 +1,23 @@
 # Cambios a la base de datos
 
 Base: la v2.2 de Ernesto. El archivo sigue llamándose `schema_v2.2.sql`; las
-líneas nuevas llevan `-- v2.3:`. Para una base que ya tenga la v2.2:
-`migraciones/v2.2_a_v2.3.sql`.
+líneas nuevas llevan `-- v2.3:` o `-- v2.4:`. Para una base que ya tenga la v2.2:
+`migraciones/v2.2_a_v2.3.sql` y luego `migraciones/v2.3_a_v2.4.sql`.
 
 **Pendiente de personas:** el usuario autorizó cambios no radicales, pero las reglas
 de oro piden comentarlos en Notion y tener el visto bueno de Ernesto, David y
 Leonardo. Tampoco se actualizaron el diccionario `.docx` ni el diagrama `.png`.
+
+## v2.4 (3 dic 2026): esquema
+
+| # | Cambio | Por qué | Quién lo pidió | Tipo |
+|---|---|---|---|---|
+| 11 | Tabla `idempotenciaclaves` (clave única, huella de la petición, respuesta 2xx en JSONB) con índice por `creadaen` | `Idempotency-Key` en los POST que crean cobros: misma clave y mismo cuerpo devuelve la misma respuesta sin crear nada | Backend, BE-003 | Tabla nueva, sin tocar las existentes |
+| 12 | `pedidos.entregainmediata BOOLEAN NOT NULL DEFAULT FALSE` | Venta de vitrina que el servidor pasa a `Listo` al liquidarse, sin depender de la pantalla de cobro | Backend, BE-004 | Aditivo |
+
+SQL tal cual lo pidió el backend. La tabla de claves guarda solo respuestas 2xx y el backend
+borra las de más de 24 horas. Contiene cuerpos de respuesta (nombres y teléfonos de
+clientes): también va en los respaldos.
 
 ## v2.3 (30 nov 2026): esquema
 

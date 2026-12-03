@@ -4,8 +4,8 @@
 
 | Archivo | Para qué | ¿Producción? |
 |---|---|---|
-| `schema_v2.2.sql` | Esquema completo (v2.2 más los cambios `-- v2.3:`) para una base vacía | Sí |
-| `migraciones/v2.2_a_v2.3.sql` | Actualiza una base que ya tenga la v2.2 | Solo en ese caso |
+| `schema_v2.2.sql` | Esquema completo (v2.2 más los cambios `-- v2.3:` y `-- v2.4:`) para una base vacía | Sí |
+| `migraciones/v2.2_a_v2.3.sql`, `v2.3_a_v2.4.sql` | Actualizan una base que ya tenga la v2.2 o la v2.3 (en ese orden) | Solo en ese caso |
 | `migraciones/convertir_seed_v2.2.sql` | Convierte los datos de los seeds anteriores | Solo si se cargaron |
 | `seed.sql` | Configuración, cliente de mostrador, catálogos y capas del ramo | Sí |
 | `seed_data.sql` | Sucursales y 9 arreglos (**precios por confirmar, stock de ejemplo**) | Solo tras confirmarlos con Miguel |
@@ -49,6 +49,7 @@ En este orden, con un respaldo recién hecho y probado:
 ```bash
 ./backup.sh
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f migraciones/v2.2_a_v2.3.sql
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f migraciones/v2.3_a_v2.4.sql
 # Solo si en esa base se cargaron los seed.sql / seed_data.sql anteriores:
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f migraciones/convertir_seed_v2.2.sql
 psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f seed.sql
@@ -119,7 +120,7 @@ porque cada key admite un solo webhook.
 ## Verificar
 
 ```bash
-psql "$DATABASE_URL" -c "SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE' AND table_name <> 'alembic_version';"   # 19
+psql "$DATABASE_URL" -c "SELECT count(*) FROM information_schema.tables WHERE table_schema='public' AND table_type='BASE TABLE' AND table_name <> 'alembic_version';"   # 20
 psql "$DATABASE_URL" -c "SELECT table_name FROM information_schema.views WHERE table_schema='public';"   # vw_saldos_clientes, vw_contabilidad_pagos
 psql "$DATABASE_URL" -c "SELECT nombrecatalogo FROM catalogomaestro ORDER BY 1;"                       # 8 catálogos
 ```
@@ -161,9 +162,10 @@ Los dos `-c` hacen falta: un respaldo v2.2 no sabe de la vista nueva y sin quita
 falla con `cannot drop table ... other objects depend on it` (con
 `--single-transaction` la base queda como estaba). `alembic_version` vuelve si el
 respaldo la traía. Si se restauró un respaldo **v2.2**, la base queda en v2.2: la
-app v2.3 no funciona hasta aplicar otra vez `v2.2_a_v2.3.sql`, y después
-`flask --app wsgi db stamp head`. Si una migración futura agrega objetos, usar la
-opción de la base nueva.
+app no funciona hasta aplicar otra vez `v2.2_a_v2.3.sql` y `v2.3_a_v2.4.sql`, y
+después `flask --app wsgi db stamp head`. La tabla `idempotenciaclaves` (v2.4) no
+está en un respaldo viejo y queda sin tocar. Si una migración futura agrega objetos
+con dependencias, usar la opción de la base nueva.
 
 Pruebas hechas el 30 nov 2026 con datos de ejemplo en Postgres 16.2 local:
 restauración en base nueva y los dos casos sobre la misma base (respaldo v2.2 sobre
