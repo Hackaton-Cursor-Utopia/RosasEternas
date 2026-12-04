@@ -145,7 +145,7 @@ cd Backend && flask pey-check
 | Cobro CoDi | Probado solo contra un pey simulado; falta un cobro real de $0.01 |
 | Sin probar | pago desde app bancaria, webhook real, subida real a R2, Docker, teléfonos físicos y Safari |
 | Despliegue | Pendiente (Render y Neon). `Dockerfile`, `.dockerignore` y `render.yaml` escritos y revisados en estático; no se ha construido la imagen |
-| Tareas en Notion | David 23/32, Ernesto 12/20, Leonardo 8/23 (al 30 de noviembre) |
+| Tareas en Notion | Ver la página del proyecto; el revisor las actualiza tras cada entrega |
 
 ## Pendientes
 
