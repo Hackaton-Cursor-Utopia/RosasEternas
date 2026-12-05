@@ -61,7 +61,7 @@ en la raíz y clona los submódulos con las credenciales de GitHub conectadas, a
 | Plan | free (se duerme tras ~15 min sin tráfico) | starter (siempre encendido) |
 | Rama | `staging` | `main` |
 | Base de datos (Notion) | Neon Free | Render Postgres Basic-256mb |
-| Migraciones | al arrancar (`dockerCommand`) | `preDeployCommand: flask db upgrade` |
+| Migraciones | al arrancar (`MIGRATE_ON_START=1`, ver `deploy/arrancar.sh`) | `preDeployCommand: flask db upgrade` |
 | `PEY_MAX_AMOUNT` | `0.01` fijo | se captura al crear; ver abajo |
 | API key de pey | la de staging | la de producción (una por ambiente) |
 

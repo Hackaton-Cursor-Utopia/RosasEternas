@@ -42,6 +42,7 @@ RUN pip install --no-cache-dir -r requirements.txt
 # .flaskenv). Lo que sobra lo filtra .dockerignore.
 COPY Backend/ .
 COPY --from=frontend-build /build/dist ./frontend_dist
+COPY --chmod=755 deploy/arrancar.sh /usr/local/bin/arrancar
 
 ENV FLASK_ENV=production \
     FLASK_APP=app \
@@ -54,5 +55,6 @@ USER app
 # Render define PORT (10000 por omisión); en local gunicorn.conf.py usa 8000.
 EXPOSE 8000
 
-# Migraciones: "flask db upgrade" (pre-deploy en producción, ver render.yaml).
-CMD ["gunicorn", "-c", "gunicorn.conf.py", "wsgi:app"]
+# Migraciones: preDeployCommand en producción; MIGRATE_ON_START=1 en staging
+# (ver deploy/arrancar.sh y render.yaml). No hace falta "Docker Command" en Render.
+CMD ["arrancar"]
