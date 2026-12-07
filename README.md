@@ -142,7 +142,7 @@ cd Backend && flask pey-check
 | Backend | 484 pruebas pasan en local |
 | Frontend | Compila, conectado al backend; aplica Modern Web Guidance y usa solo pnpm. Ya tiene punto de venta con carrito, venta express, clientes y saldos, historial con CSV e impresión de QR |
 | API key de pey | Real, ligada a la cuenta de Miguel; `flask pey-check` responde 200 |
-| Cobro CoDi | Primer cobro real de $0.01 con QR hecho en staging; faltan los demás casos de `docs/PRUEBA_REAL.md` |
+| Cobro CoDi | Cobro real de $0.01 con QR en staging: llegó a la cuenta de Miguel y la conciliación marcó la venta pagada. Falta crear el webhook y los demás casos de `docs/PRUEBA_REAL.md` |
 | Sin probar | push real, QR imprimible pagado dos veces, subida real a R2 en staging, teléfonos físicos y Safari |
 | Despliegue | Staging en Render (`rosas-eternas-staging.onrender.com`, rama `staging`) con base en Neon. Producción pendiente |
 | Tareas en Notion | Ver la página del proyecto; el revisor las actualiza tras cada entrega |

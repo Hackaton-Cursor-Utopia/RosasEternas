@@ -1,8 +1,10 @@
 # Prueba real de $0.01 (pey) - guía para José y Miguel
 
 Última revisión: 6 de diciembre de 2026. **Primer cobro real hecho** en staging: un QR de
-$0.01 generado desde el panel y pagado desde una app bancaria. Faltan los demás casos de
-esta guía (push, anticipo y saldo, QR imprimible pagado dos veces y conciliación sin webhook). Los endpoints salen de `Backend/docs/API.md` (sección 6).
+$0.01 generado desde el panel y pagado desde una app bancaria (llegó a la cuenta de Miguel).
+Sin webhook configurado, la conciliación marcó la venta como pagada a los pocos minutos:
+el caso "conciliación sin webhook" quedó comprobado. Faltan el webhook real, push, anticipo
+y saldo, y el QR imprimible pagado dos veces. Los endpoints salen de `Backend/docs/API.md` (sección 6).
 
 > **pey no tiene sandbox: cada cobro es dinero real.** Todo se prueba con $0.01.
 > La cuenta de pruebas de la documentación de pey **es de un tercero y no devuelve
