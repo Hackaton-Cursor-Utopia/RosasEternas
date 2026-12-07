@@ -135,16 +135,16 @@ cd Backend && flask pey-check
 2. No fuerces archivos ignorados con `git add -f`.
 3. Si una clave llega a subirse, **revócala y genera otra**; borrarla en un commit posterior no basta.
 
-## Estado al 3 de diciembre de 2026
+## Estado al 6 de diciembre de 2026
 
 | Área | Estado |
 |---|---|
-| Backend | 473 pruebas pasan en local |
+| Backend | 484 pruebas pasan en local |
 | Frontend | Compila, conectado al backend; aplica Modern Web Guidance y usa solo pnpm. Ya tiene punto de venta con carrito, venta express, clientes y saldos, historial con CSV e impresión de QR |
 | API key de pey | Real, ligada a la cuenta de Miguel; `flask pey-check` responde 200 |
-| Cobro CoDi | Probado solo contra un pey simulado; falta un cobro real de $0.01 |
-| Sin probar | pago desde app bancaria, webhook real, subida real a R2, Docker, teléfonos físicos y Safari |
-| Despliegue | Pendiente (Render y Neon). `Dockerfile`, `.dockerignore` y `render.yaml` escritos y revisados en estático; no se ha construido la imagen |
+| Cobro CoDi | Primer cobro real de $0.01 con QR hecho en staging; faltan los demás casos de `docs/PRUEBA_REAL.md` |
+| Sin probar | push real, QR imprimible pagado dos veces, subida real a R2 en staging, teléfonos físicos y Safari |
+| Despliegue | Staging en Render (`rosas-eternas-staging.onrender.com`, rama `staging`) con base en Neon. Producción pendiente |
 | Tareas en Notion | Ver la página del proyecto; el revisor las actualiza tras cada entrega |
 
 ## Pendientes

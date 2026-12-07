@@ -1,7 +1,8 @@
 # Prueba real de $0.01 (pey) - guía para José y Miguel
 
-Última revisión: 3 de diciembre de 2026. **Esta guía no se ha ejecutado**: es el
-paso a paso para hacerlo. Los endpoints salen de `Backend/docs/API.md` (sección 6).
+Última revisión: 6 de diciembre de 2026. **Primer cobro real hecho** en staging: un QR de
+$0.01 generado desde el panel y pagado desde una app bancaria. Faltan los demás casos de
+esta guía (push, anticipo y saldo, QR imprimible pagado dos veces y conciliación sin webhook). Los endpoints salen de `Backend/docs/API.md` (sección 6).
 
 > **pey no tiene sandbox: cada cobro es dinero real.** Todo se prueba con $0.01.
 > La cuenta de pruebas de la documentación de pey **es de un tercero y no devuelve

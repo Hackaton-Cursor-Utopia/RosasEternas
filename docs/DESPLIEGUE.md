@@ -1,7 +1,10 @@
 # Despliegue en Render (staging y producción)
 
-Estado al 3 de diciembre de 2026: **nada está desplegado ni se ha construido la
-imagen**. En esta Mac no hay Docker; lo que sigue está preparado pero sin probar.
+Estado al 6 de diciembre de 2026: **staging desplegado** en Render
+(`https://rosas-eternas-staging.onrender.com`, rama `staging`, base en Neon), creado a
+mano como Web Service Docker sin Docker Command y con `MIGRATE_ON_START=1`. La imagen
+construye y el primer cobro real de $0.01 funcionó. Producción aún no existe.
+Los datos de arranque se cargan con `python DataBase/cargar_seeds.py` (el `psql` portátil no trae SSL).
 
 | Archivo | Para qué |
 |---|---|
