@@ -1,5 +1,14 @@
 # Rosas Eternas
 
+> **Esta rama (`main`) no es la que está en producción.** El sistema en producción vive en la rama **`produccion`**. `main` solo conserva la estructura inicial del repositorio.
+>
+> | Rama | Para qué |
+> |---|---|
+> | `produccion` | Sistema en producción (el negocio real) |
+> | `staging` | Pruebas con el sistema desplegado en <https://rosas-eternas-staging.onrender.com> |
+> | `Dev-Jose` | Desarrollo; se sube a `staging` para probar |
+> | `main` | Solo la estructura inicial (esta rama) |
+
 Sistema de ventas y cobro con **CoDi** (API de pey) para Rosas Eternas, el negocio de arreglos florales de tela de Miguel Ángel. Proyecto para el hackatón de pey y Banxico.
 
 | Fecha límite (hora CDMX) | |
