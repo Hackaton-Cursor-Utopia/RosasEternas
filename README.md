@@ -1,6 +1,8 @@
 # Dulce Eternidad · sistema de ventas con CoDi
 
-> **Rama `produccion`: el sistema en uso por el negocio.** Aquí solo llega lo que ya se probó en `staging`. Para trabajar en el código, usa la rama `staging` (pruebas con el sistema desplegado) o `Dev-Jose` (desarrollo); ahí está la documentación técnica completa.
+> **Rama `produccion`: el sistema en uso por el negocio, en <https://dulce-eternidad.onrender.com/tienda>.** Aquí solo llega lo que ya se probó en `staging`. Para trabajar en el código, usa la rama `staging` (pruebas con el sistema desplegado) o `Dev-Jose` (desarrollo); ahí está la documentación técnica completa.
+
+**Tienda:** <https://dulce-eternidad.onrender.com/tienda>
 
 ## Qué es
 
@@ -63,7 +65,7 @@ El código está en tres repositorios de la organización `Hackaton-Cursor-Utopi
 
 | Rama | Para qué |
 |---|---|
-| `produccion` | Sistema en producción (esta rama) |
+| `produccion` | Sistema en producción en <https://dulce-eternidad.onrender.com/tienda> (esta rama) |
 | `staging` | Pruebas con el sistema desplegado en <https://rosas-eternas-staging.onrender.com> |
 | `Dev-Jose` | Desarrollo; se sube a `staging` para probar |
 | `main` | Solo la estructura inicial del repositorio |
