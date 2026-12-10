@@ -4,7 +4,7 @@
 >
 > | Rama | Para qué |
 > |---|---|
-> | `produccion` | Sistema en producción (el negocio real) |
+> | `produccion` | Sistema en producción (el negocio real) en <https://dulce-eternidad.onrender.com/tienda> |
 > | `staging` | Pruebas con el sistema desplegado en <https://rosas-eternas-staging.onrender.com> |
 > | `Dev-Jose` | Desarrollo; se sube a `staging` para probar |
 > | `main` | Solo la estructura inicial (esta rama) |
