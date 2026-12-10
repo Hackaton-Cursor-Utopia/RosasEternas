@@ -1,6 +1,6 @@
 # Render Blueprint de Rosas Eternas: dos servicios web Docker (staging y producción).
 # Estado (6 dic 2026): staging se creó a mano en Render (no con este Blueprint),
-# rama staging, base en Neon. Producción aún no existe. Ver docs/DESPLIEGUE.md.
+# rama staging, base en Neon. Producción: dulce-eternidad.onrender.com (rama produccion). Ver docs/DESPLIEGUE.md.
 #
 # Cómo se usa (lo hace una persona, con la cuenta de Render de Miguel):
 #   Dashboard > New > Blueprint > repositorio RosasEternas > rama con este archivo.
