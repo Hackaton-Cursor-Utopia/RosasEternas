@@ -4,7 +4,7 @@
 >
 > | Rama | Para qué |
 > |---|---|
-> | `produccion` | Sistema en producción (el negocio real) |
+> | `produccion` | Sistema en producción (el negocio real) en <https://dulce-eternidad.onrender.com/tienda> |
 > | `staging` | Pruebas con el sistema desplegado (esta rama) |
 > | `Dev-Jose` | Desarrollo; se sube a `staging` para probar |
 > | `main` | Solo la estructura inicial del repositorio |
@@ -153,7 +153,7 @@ cd Backend && flask pey-check
 | API key de pey | Real, ligada a la cuenta de Miguel; `flask pey-check` responde 200 |
 | Cobro CoDi | Cobro real de $0.01 con QR en staging: llegó a la cuenta de Miguel y la conciliación marcó la venta pagada. Falta crear el webhook y los demás casos de `docs/PRUEBA_REAL.md` |
 | Sin probar | push real, QR imprimible pagado dos veces, subida real a R2 en staging, teléfonos físicos y Safari |
-| Despliegue | Staging en Render (`rosas-eternas-staging.onrender.com`, rama `staging`) con base en Neon. Producción pendiente |
+| Despliegue | Staging en Render (`rosas-eternas-staging.onrender.com`, rama `staging`) con base en Neon. Producción en <https://dulce-eternidad.onrender.com> (rama `produccion`) |
 | Tareas en Notion | Ver la página del proyecto; el revisor las actualiza tras cada entrega |
 
 ## Pendientes

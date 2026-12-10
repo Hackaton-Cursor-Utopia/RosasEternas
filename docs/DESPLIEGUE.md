@@ -3,7 +3,7 @@
 Estado al 6 de diciembre de 2026: **staging desplegado** en Render
 (`https://rosas-eternas-staging.onrender.com`, rama `staging`, base en Neon), creado a
 mano como Web Service Docker sin Docker Command y con `MIGRATE_ON_START=1`. La imagen
-construye y el primer cobro real de $0.01 funcionó. Producción aún no existe.
+construye y el primer cobro real de $0.01 funcionó. Producción en `https://dulce-eternidad.onrender.com` (rama `produccion`).
 Los datos de arranque se cargan con `python DataBase/cargar_seeds.py` (el `psql` portátil no trae SSL).
 
 | Archivo | Para qué |
