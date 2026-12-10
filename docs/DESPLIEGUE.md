@@ -48,7 +48,7 @@ en la raíz y clona los submódulos con las credenciales de GitHub conectadas, a
 
 - La app de GitHub de Render debe tener acceso a los **tres** repositorios
   (`RosasEternas`, `RosasEternasBackend`, `RosasEternasVistas`) en la misma organización.
-- Las ramas `staging` y `main` del repositorio **raíz** deben apuntar a los commits
+- Las ramas `staging` y `produccion` del repositorio **raíz** deben apuntar a los commits
   correctos de Backend y Frontend (hacer `git add Backend Frontend` y commit allí);
   Render usa el commit registrado, no la rama `Dev-Jose`.
 - Por esto el primer despliegue de staging también prueba los submódulos. Si falla el
@@ -62,7 +62,7 @@ en la raíz y clona los submódulos con las credenciales de GitHub conectadas, a
 | | Staging | Producción |
 |---|---|---|
 | Plan | free (se duerme tras ~15 min sin tráfico) | starter (siempre encendido) |
-| Rama | `staging` | `main` |
+| Rama | `staging` | `produccion` |
 | Base de datos (Notion) | Neon Free | Render Postgres Basic-256mb |
 | Migraciones | al arrancar (`MIGRATE_ON_START=1`, ver `deploy/arrancar.sh`) | `preDeployCommand: flask db upgrade` |
 | `PEY_MAX_AMOUNT` | `0.01` fijo | se captura al crear; ver abajo |

@@ -1,4 +1,13 @@
-# Rosas Eternas
+# Rosas Eternas · rama `staging`
+
+> **Esta es la rama de pruebas.** Lo que está aquí se despliega solo en Render, en <https://rosas-eternas-staging.onrender.com>, para probar el sistema funcionando antes de pasarlo a producción. Los cobros reales están limitados a $0.01 (`PEY_MAX_AMOUNT`).
+>
+> | Rama | Para qué |
+> |---|---|
+> | `produccion` | Sistema en producción (el negocio real) |
+> | `staging` | Pruebas con el sistema desplegado (esta rama) |
+> | `Dev-Jose` | Desarrollo; se sube a `staging` para probar |
+> | `main` | Solo la estructura inicial del repositorio |
 
 Sistema de ventas y cobro con **CoDi** (API de pey) para Rosas Eternas, el negocio de arreglos florales de tela de Miguel Ángel. Proyecto para el hackatón de pey y Banxico.
 

@@ -17,7 +17,7 @@
 # la organización Hackaton-Cursor-Utopia). Render lee .gitmodules y los clona con
 # las credenciales de GitHub conectadas; Backend es privado, así que la app de
 # GitHub de Render debe tener acceso a RosasEternas, RosasEternasBackend y
-# RosasEternasVistas (misma organización). Cada rama (staging, main) del repositorio
+# RosasEternasVistas (misma organización). Cada rama (staging, produccion) del repositorio
 # raíz debe apuntar al commit correcto de cada submódulo.
 
 services:
@@ -85,7 +85,7 @@ services:
     name: rosas-eternas-produccion
     runtime: docker
     plan: starter            # siempre encendido; el free se duerme y perdería avisos
-    branch: main
+    branch: produccion
     dockerfilePath: ./Dockerfile
     dockerContext: .
     healthCheckPath: /api/health
