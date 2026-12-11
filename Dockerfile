@@ -35,6 +35,11 @@ RUN { [ -n "$VITE_WHATSAPP" ] || unset VITE_WHATSAPP; } \
 FROM python:3.12-slim AS backend
 WORKDIR /app
 
+# DejaVu: fuente con acentos y ñ para las imágenes de vista previa al compartir.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends fonts-dejavu-core \
+    && rm -rf /var/lib/apt/lists/*
+
 COPY Backend/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
