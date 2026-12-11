@@ -68,4 +68,18 @@ FROM (VALUES
 ) AS v(sku, nombre, descripcion, color, rosas, stock, imagen, precioconiva)
 ON CONFLICT (sku) DO NOTHING;
 
+-- Ocasión de cada arreglo (la tienda filtra por ocasión). Solo si sigue en NULL
+-- y si la opción existe en el catálogo; no pisa lo que Miguel edite.
+UPDATE productos p
+SET ridocasion = d.riddescriptivo
+FROM catalogodescriptivo d
+JOIN catalogomaestro m ON m.ridcatalogo = d.ridcatalogo,
+     (VALUES
+    ('DE-001', 'san-valentin'), ('DE-005', 'san-valentin'), ('DE-007', 'san-valentin'),
+    ('DE-002', 'aniversarios'), ('DE-003', 'aniversarios'), ('DE-006', 'aniversarios'),
+    ('DE-004', 'cumpleanos'), ('DE-008', 'cumpleanos'), ('DE-009', 'cumpleanos')
+) AS o(sku, clave)
+WHERE m.nombrecatalogo = 'Ocasiones' AND d.clave = o.clave AND p.sku = o.sku
+  AND p.ridocasion IS NULL;
+
 COMMIT;
