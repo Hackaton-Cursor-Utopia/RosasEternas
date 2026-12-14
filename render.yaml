@@ -42,10 +42,12 @@ services:
         value: "1"
       - key: SCHEDULER_ENABLED
         value: "1"
-      # Tope de pruebas: pey no tiene sandbox, todo cobro es real. En staging se
-      # queda en 0.01 siempre.
+      # Tope de pruebas: pey no tiene sandbox, todo cobro es real. Staging es la demo
+      # para el jurado: sus precios van en centavos (DataBase/sql/2026-12-13_demo_staging_centavos.sql)
+      # y el tope es 5.00 para que cualquier ramo, con envío o recogiendo, se pueda comprar.
+      # Producción no cambia.
       - key: PEY_MAX_AMOUNT
-        value: "0.01"
+        value: "5.00"
       - key: RESTOCK_ON_CANCEL
         value: "1"
       - key: ALLOW_MANUAL_PAYMENTS

@@ -1,6 +1,6 @@
 # Rosas Eternas · rama `staging`
 
-> **Esta es la rama de pruebas.** Lo que está aquí se despliega solo en Render, en <https://rosas-eternas-staging.onrender.com>, para probar el sistema funcionando antes de pasarlo a producción. Los cobros reales están limitados a $0.01 (`PEY_MAX_AMOUNT`).
+> **Esta es la rama de pruebas.** Lo que está aquí se despliega solo en Render, en <https://rosas-eternas-staging.onrender.com>, para probar el sistema funcionando antes de pasarlo a producción. Es una **demo para el jurado**: los cobros son reales, pero los precios van reducidos a centavos (`DataBase/sql/2026-12-13_demo_staging_centavos.sql`) y el tope por cobro es de $5.00 (`PEY_MAX_AMOUNT`). Los precios reales están en <https://dulce-eternidad.onrender.com>.
 >
 > | Rama | Para qué |
 > |---|---|
@@ -13,8 +13,8 @@ Sistema de ventas y cobro con **CoDi** (API de pey) para Rosas Eternas, el negoc
 
 | Fecha límite (hora CDMX) | |
 |---|---|
-| Postulación | 10 de diciembre de 2026, 23:59 |
-| Entrega | 12 de diciembre de 2026, 23:59 |
+| Postulación | 15 de diciembre de 2026, 23:59 |
+| Entrega | 15 de diciembre de 2026, 23:59 |
 
 **Stack:** React + Vite (TypeScript), Flask, PostgreSQL 16, Cloudflare R2 (fotos) y Render (despliegue).
 
@@ -134,7 +134,7 @@ cd Backend && flask pey-check
 
 ### Antes de cobrar
 
-- pey **no tiene entorno de pruebas**: todo cobro es real. Deja `PEY_MAX_AMOUNT=0.01` mientras se prueba.
+- pey **no tiene entorno de pruebas**: todo cobro es real. Staging (demo con precios en centavos) usa `PEY_MAX_AMOUNT=5.00`; producción empieza en `0.01` mientras se prueba.
 - `flask pey-smoke` crea un cobro real de $0.01.
 - Confirma en el portal que la API key apunta a la cuenta bancaria de Miguel. La cuenta de pruebas de la documentación es de un tercero y **no devuelve los pagos**.
 

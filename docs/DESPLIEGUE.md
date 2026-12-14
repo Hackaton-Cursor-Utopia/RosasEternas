@@ -65,7 +65,7 @@ en la raíz y clona los submódulos con las credenciales de GitHub conectadas, a
 | Rama | `staging` | `produccion` |
 | Base de datos (Notion) | Neon Free | Render Postgres Basic-256mb |
 | Migraciones | al arrancar (`MIGRATE_ON_START=1`, ver `deploy/arrancar.sh`) | `preDeployCommand: flask db upgrade` |
-| `PEY_MAX_AMOUNT` | `0.01` fijo | se captura al crear; ver abajo |
+| `PEY_MAX_AMOUNT` | `5.00` fijo (demo con precios en centavos) | se captura al crear (`0.01`); ver abajo |
 | API key de pey | la de staging | la de producción (una por ambiente) |
 
 El plan free no admite `preDeployCommand` (la documentación de Render lo limita a
@@ -97,8 +97,10 @@ servicio no arranca en producción.
 
 ### `PEY_MAX_AMOUNT`: cuándo quitarlo
 
-pey no tiene sandbox; el tope de $0.01 evita cobros reales por error. En staging se
-queda siempre. En producción: empieza en `0.01`, y se cambia a `0` **solo cuando**
+pey no tiene sandbox; el tope evita cobros reales por error. En staging se queda
+siempre en `5.00`: es la demo para el jurado, con los precios reducidos a centavos
+(`DataBase/sql/2026-12-13_demo_staging_centavos.sql`, solo para la base de staging) y la
+tienda muestra un aviso. Basta para comprar cualquier ramo, con envío o recogiendo. En producción: empieza en `0.01`, y se cambia a `0` **solo cuando**
 (1) se completó [`PRUEBA_REAL.md`](PRUEBA_REAL.md) en esa llave, incluido el QR
 imprimible; (2) Miguel confirmó que su cuenta recibe el dinero, y (3) José y Miguel
 acordaron abrir la venta. Se hace en el panel de Render (Environment) y reinicia el
