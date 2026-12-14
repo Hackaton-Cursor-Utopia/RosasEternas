@@ -89,7 +89,7 @@ Blueprint: `DATABASE_URL`, `SECRET_KEY` (32+ aleatorios), `APP_ORIGIN`, `PEY_API
 `R2_PUBLIC_URL` (y `PEY_MAX_AMOUNT` en producción). Ninguna va en git, Notion ni chat.
 Con valor fijo en el archivo: `FLASK_ENV`, `SCHEDULER_ENABLED=1` (un solo servicio
 con conciliación), `RESTOCK_ON_CANCEL=1`, `ALLOW_MANUAL_PAYMENTS=1` y
-`SHOP_ALLOW_DEPOSIT=0`.
+`SHOP_ALLOW_DEPOSIT=1`.
 
 `APP_ORIGIN` es la URL pública del servicio (`https://<servicio>.onrender.com` o el
 dominio propio); sin ella, o con otra, todo POST del navegador responde 403, y el
