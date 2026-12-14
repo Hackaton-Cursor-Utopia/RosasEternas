@@ -11,13 +11,14 @@
 -- los 9 ramos del seed con sus existencias actuales y el "Cliente de mostrador".
 -- Las fotos en R2 de los ramos borrados no se tocan.
 --
--- Uso (primero un respaldo; ver backup.sh):
---   psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f limpiar_pruebas.sql
--- Corre en una sola transacción: si algo falla, no se borra nada. Al final imprime
--- los conteos que quedan para revisarlos.
+-- Uso (el psql/pg_dump portátil no trae SSL; estos dos usan psycopg):
+--   source ~/.rosas-tools/env.sh && cd DataBase
+--   python respaldar_tablas.py              # respaldo en CSV, primero
+--   python aplicar_sql.py limpiar_pruebas.sql
+-- Corre en una sola transacción: si algo falla, no se borra nada. Imprime los
+-- conteos de antes y de después para revisarlos.
 
-\echo '--- Antes de limpiar ---'
-SELECT 'pedidos' AS tabla, count(*) FROM pedidos
+SELECT 'ANTES · pedidos' AS tabla, count(*) FROM pedidos
 UNION ALL SELECT 'pagos', count(*) FROM pagos
 UNION ALL SELECT 'sujetos', count(*) FROM sujetos
 UNION ALL SELECT 'productos', count(*) FROM productos
@@ -61,8 +62,7 @@ WHERE sku NOT IN ('DE-001','DE-002','DE-003','DE-004','DE-005',
 
 COMMIT;
 
-\echo '--- Después de limpiar ---'
-SELECT 'pedidos' AS tabla, count(*) FROM pedidos
+SELECT 'DESPUÉS · pedidos' AS tabla, count(*) FROM pedidos
 UNION ALL SELECT 'pagos', count(*) FROM pagos
 UNION ALL SELECT 'sujetos', count(*) FROM sujetos
 UNION ALL SELECT 'productos', count(*) FROM productos
