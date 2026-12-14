@@ -45,7 +45,8 @@ def main() -> int:
             ) as copia:
                 for bloque in copia:
                     f.write(bloque)
-            print(f"  {tabla}: {sum(1 for _ in archivo.open('rb')) - 1} filas")
+            filas = conn.execute(f'SELECT count(*) FROM "{tabla}"').fetchone()[0]
+            print(f"  {tabla}: {filas} filas")
     print(f"Respaldo listo en {destino}")
     return 0
 
