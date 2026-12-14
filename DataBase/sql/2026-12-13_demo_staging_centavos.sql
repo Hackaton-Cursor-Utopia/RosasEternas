@@ -29,31 +29,24 @@
 --    3. Todo corre en una sola transacción: si algo falla, no cambia nada.
 --
 --  Cómo se aplica (una persona, contra la base de STAGING; revisa la URL dos veces):
---      psql "$DATABASE_URL_STAGING" -v confirmo_staging=SOLO_STAGING \
---           -f DataBase/sql/2026-12-13_demo_staging_centavos.sql
+--      source ~/.rosas-tools/env.sh
+--      python DataBase/aplicar_sql.py --solo-staging sql/2026-12-13_demo_staging_centavos.sql
+--  (pide la URL sin mostrarla, enseña el host y pide escribir SOLO_STAGING).
 --
 --  Cómo se revierte: no hay reversa automática. Para volver a los precios reales
 --  hay que cargar de nuevo los precios (DataBase/seed.sql o el panel) y borrar la
 --  fila marcador:  DELETE FROM configuracionnegocio WHERE clave = 'ModoDemoCentavos';
 -- =====================================================================
 
-\set ON_ERROR_STOP on
-
--- Sin la confirmación, no se hace nada.
-\if :{?confirmo_staging}
-\else
-  \echo 'ABORTADO: este script es SOLO para la base de STAGING.'
-  \echo 'Para aplicarlo agrega:  -v confirmo_staging=SOLO_STAGING'
-  \quit
-\endif
-SELECT (:'confirmo_staging' = 'SOLO_STAGING') AS confirmado \gset
-\if :confirmado
-\else
-  \echo 'ABORTADO: confirmo_staging debe valer exactamente SOLO_STAGING.'
-  \quit
-\endif
-
 BEGIN;
+
+-- Sin la confirmación, no se hace nada (la pone aplicar_sql.py --solo-staging).
+DO $$
+BEGIN
+    IF coalesce(current_setting('dulce.confirmo_staging', true), '') <> 'SOLO_STAGING' THEN
+        RAISE EXCEPTION 'ABORTADO: este script es SOLO para la base de STAGING. Aplícalo con: python DataBase/aplicar_sql.py --solo-staging sql/2026-12-13_demo_staging_centavos.sql';
+    END IF;
+END $$;
 
 -- Debe poder aplicarse una sola vez.
 DO $$
