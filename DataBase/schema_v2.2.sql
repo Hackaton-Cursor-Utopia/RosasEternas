@@ -7,6 +7,8 @@
 --       marcadas con "-- v2.4:".
 --       El archivo conserva su nombre. Para una base que ya tiene la v2.2 usar
 --       migraciones/v2.2_a_v2.3.sql y luego v2.3_a_v2.4.sql en lugar de este archivo.
+-- v2.5: detallepedido.imagenurl (foto opcional de la venta express), marcada con "-- v2.5:".
+--       Una base en v2.4 aplica migraciones/v2.4_a_v2.5.sql.
 
 -- Función que actualiza la columna actualizadoen en cada UPDATE
 CREATE OR REPLACE FUNCTION fn_set_actualizadoen() RETURNS trigger AS $$
@@ -205,6 +207,8 @@ CREATE TABLE detallepedido (
     desdeinventario BOOLEAN NOT NULL DEFAULT FALSE,
     -- v2.3: unidades realmente descontadas; es lo que se regresa al cancelar
     cantidadapartada INTEGER NOT NULL DEFAULT 0,
+    -- v2.5: foto opcional del ramo de una venta express (URL de R2)
+    imagenurl VARCHAR(500),
     CONSTRAINT ck_detallepedido_cantidadapartada
         CHECK (cantidadapartada >= 0 AND cantidadapartada <= cantidad)
 );

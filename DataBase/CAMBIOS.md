@@ -8,6 +8,12 @@ líneas nuevas llevan `-- v2.3:` o `-- v2.4:`. Para una base que ya tenga la v2.
 de oro piden comentarlos en Notion y tener el visto bueno de Ernesto, David y
 Leonardo. Tampoco se actualizaron el diccionario `.docx` ni el diagrama `.png`.
 
+## v2.5 (14 dic 2026): esquema
+
+| # | Cambio | Por qué | Quién lo pidió | Tipo |
+|---|---|---|---|---|
+| 13 | `detallepedido.imagenurl VARCHAR(500)` nulo | Foto opcional del ramo en la venta express (se muestra en el carrito y en el pedido) | Backend (migración `0005_foto_renglon`) | Aditivo |
+
 ## v2.4 (3 dic 2026): esquema
 
 | # | Cambio | Por qué | Quién lo pidió | Tipo |
