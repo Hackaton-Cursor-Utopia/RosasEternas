@@ -31,8 +31,9 @@ que el centavo llegó a su cuenta.
   `whsec_...` a `PEY_WEBHOOK_SECRET` (gestor de contraseñas; nunca en chat ni Notion).
   **Una API key admite un solo webhook**: staging y producción usan llaves distintas.
   Reiniciar el servicio después de guardar el secreto.
-- [ ] **`PEY_MAX_AMOUNT=0.01`** (con ese valor, cualquier cobro mayor responde 400
-  `PEY_MAX_AMOUNT`). Sin definir también vale 0.01.
+- [ ] **`PEY_MAX_AMOUNT`**: en **producción** `0.01` (con ese valor, cualquier cobro mayor
+  responde 400 `PEY_MAX_AMOUNT`; sin definir también vale 0.01). En **staging** vale `5.00`
+  (demo para el jurado con precios en centavos); para estas pruebas de $0.01 no estorba.
 - [ ] **`SCHEDULER_ENABLED=1`** para la conciliación automática (caso 7).
 - [ ] **Un producto de $0.01** con stock (por ejemplo 5): capturarlo en el panel con
   precio final con IVA de `0.01` y comprobar que la respuesta trae
@@ -99,7 +100,7 @@ Si no llega nada: ir a "Qué revisar en Webhook Logs" (más abajo) y al caso 7.
 1. Venta express de `0.02` con `payment_plan: "deposit"` y `deposit_amount: "0.01"`
    (el cliente es obligatorio). Cobro del anticipo por QR y pagarlo.
    Esperado: `estadopago = 'partial'`, `montopagado = 0.01`, `saldo = 0.01`, alerta
-   con "Saldo: $0.01". `PEY_MAX_AMOUNT` permite el anticipo porque cada cobro es de 0.01.
+   con "Saldo: $0.01". `PEY_MAX_AMOUNT` permite el anticipo porque cada cobro es de 0.01 (en staging el tope es 5.00).
 2. Cobrar el saldo con `POST /api/sales/:id/payments` y `method: "push"` (sin
    `amount` = saldo). Pagarlo.
 3. Esperado: `estadopago = 'paid'`, `saldo = 0`, `liquidadoen` con fecha, dos filas

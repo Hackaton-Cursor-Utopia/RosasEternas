@@ -24,12 +24,14 @@ BEGIN
     END IF;
 END $$;
 
--- Sucursales DE EJEMPLO, tomadas de Frontend/src/lib/atelier.ts: confirmar con Miguel.
+-- Sucursal para recoger: una sola. El punto exacto y el horario se confirman por WhatsApp (horario NULL).
+-- Antes había "Atelier Coyoacán (Matriz)" y "Punto de Entrega Condesa"; ver DataBase/sql/2026-12-13_sucursal_upiicsa.sql.
 INSERT INTO sucursales (nombre, direccion, horario)
 SELECT v.nombre, v.direccion, v.horario
 FROM (VALUES
-    ('Atelier Coyoacán (Matriz)', 'Av. Francisco Sosa #124', '11:00 AM - 7:00 PM'),
-    ('Punto de Entrega Condesa', 'Calle Amsterdam #88', '12:00 PM - 7:00 PM')
+    ('Local Dulce Eternidad (UPIICSA)',
+     'Av. Té 950, Col. Granjas México, Iztacalco, C.P. 08400',
+     NULL)
 ) AS v(nombre, direccion, horario)
 WHERE NOT EXISTS (SELECT 1 FROM sucursales s WHERE s.nombre = v.nombre);
 

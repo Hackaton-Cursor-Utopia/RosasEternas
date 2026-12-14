@@ -10,7 +10,7 @@
 
 Este sistema le permite **vender y cobrar con CoDi**, el cobro digital de Banxico, a través de la API de **pey**: el cliente paga desde la app de su banco, sin comisión, y el dinero llega en segundos a la cuenta de Miguel. El sistema se entera solo del pago y le avisa.
 
-Proyecto para el hackatón de pey y Banxico (entrega: 12 de diciembre de 2026).
+Proyecto para el hackatón de pey y Banxico (postulación y entrega: 15 de diciembre de 2026, 23:59).
 
 ## Cómo se cobra
 
